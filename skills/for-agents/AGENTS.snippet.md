@@ -15,11 +15,16 @@
 | `/buc` | BSP + 自动 Code Review + 有问题回 BSP | `buc-orchestrator` + `bsp-orchestrator` **全文** |
 | `/code-review` | 标准只读 Review | `code-review/SKILL.md` |
 | `/coder` | 五维深度 Review | `coder/SKILL.md` |
+| `/cudec` | Ponytail ultra（最小改动 + 先质疑需求） | `ponytail/SKILL.md` |
+| `/ponytail` | 档位开关 lite\|full\|ultra\|off | `ponytail/SKILL.md` |
+| `/ponytail-review` 等 | 评审 / 审计 / 债 / 收益 / 速查 | `ponytail-<x>/SKILL.md` |
+
+> Ponytail 只在 BSP/BUC **Phase A 受理与编码**阶段生效；不得突破授权红线与编码硬门禁 6 条；Phase B Review 不生效。
 
 **Skill 路径**（按安装方式择一）：
 
-- 用户级：`~/.cursor/skills/<id>/SKILL.md`
-- 项目级：`.cursor/skills/<id>/SKILL.md`
+- 用户级：`~/.cursor/skills/<id>/SKILL.md`（CodeBuddy：`~/.codebuddy/skills/<id>/SKILL.md`）
+- 项目级：`.cursor/skills/<id>/SKILL.md`（CodeBuddy：`.codebuddy/skills/<id>/SKILL.md`）
 - 分发包源：`<repo>/skills/<id>/SKILL.md`
 
 ### 触发规则

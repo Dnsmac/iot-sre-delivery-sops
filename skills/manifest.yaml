@@ -1,15 +1,22 @@
 name: iot-bsp-buc-skills
-version: "2026-07-03"
-description: IoT 大仓 BUG 修复编排 — /bs /bsp /buc + Code Review 闭环
+version: "2026-11-23"
+description: IoT 大仓 BUG 修复编排 — /bs /bsp /buc + Code Review 闭环 + Ponytail 最小改动档位
 maintainer: iot-sre-delivery-sops
 
 # 命令快捷键 → commands/*.md
 shortcuts:
-  bs: "Superpowers 头脑风暴（仅流程，不写码）"
+  bs: "Superpowers 头脑风暴（仅流程，不写码；排除 Ponytail）"
   bsp: "BUG 分析 → 批准 → 编码 → 落盘"
   buc: "BSP + 自动 Code Review + 有问题回到 BSP"
   code-review: "标准只读 Review（BUC Phase B 默认）"
   coder: "五维深度 Review（按需加深）"
+  cudec: "Ponytail ultra 固定别名（最小改动 + 先质疑需求）"
+  ponytail: "Ponytail 模式开关 lite|full|ultra|off（会话内生效）"
+  ponytail-review: "单次改动只读评审（每行是否必要）"
+  ponytail-audit: "全仓只读审计（一次性报告）"
+  ponytail-debt: "shortcut: 技术债台账"
+  ponytail-gain: "基准收益数字展示"
+  ponytail-help: "速查卡"
 
 # Skill 包（Agent 须 Read 全文）
 skills:
@@ -33,6 +40,30 @@ skills:
   - id: bsp-large-system
     path: bsp-large-system/SKILL.md
     role: "已废弃，重定向到 bsp-orchestrator"
+  - id: ponytail
+    path: ponytail/SKILL.md
+    command: commands/ponytail.md
+    role: "最小改动模式（lite/full/ultra）；在 BSP/BUC Gate 2～5 内生效"
+  - id: ponytail-review
+    path: ponytail-review/SKILL.md
+    command: commands/ponytail-review.md
+    role: "改动评审（每行是否必要）；BUC 链内不调用"
+  - id: ponytail-audit
+    path: ponytail-audit/SKILL.md
+    command: commands/ponytail-audit.md
+    role: "全仓只读审计；BUC 链内禁用"
+  - id: ponytail-debt
+    path: ponytail-debt/SKILL.md
+    command: commands/ponytail-debt.md
+    role: "shortcut: 技术债台账"
+  - id: ponytail-gain
+    path: ponytail-gain/SKILL.md
+    command: commands/ponytail-gain.md
+    role: "基准收益数字（原样展示，禁编造）"
+  - id: ponytail-help
+    path: ponytail-help/SKILL.md
+    command: commands/ponytail-help.md
+    role: "速查卡"
 
 commands:
   - commands/bs.md
@@ -40,11 +71,19 @@ commands:
   - commands/buc.md
   - commands/code-review.md
   - commands/coder.md
+  - commands/cudec.md
+  - commands/ponytail.md
+  - commands/ponytail-review.md
+  - commands/ponytail-audit.md
+  - commands/ponytail-debt.md
+  - commands/ponytail-gain.md
+  - commands/ponytail-help.md
 
 templates:
   - templates/BUG排查专项模板.md
   - templates/hotfix-readme-template.md
 
+# 源文件内统一写 ~/.cursor/，install.ps1|install.sh 按 -Target/--target 改写前缀
 install_targets:
   cursor_user:
     skills: "~/.cursor/skills/<id>/SKILL.md"
@@ -52,6 +91,13 @@ install_targets:
   cursor_project:
     skills: ".cursor/skills/<id>/SKILL.md"
     commands: ".cursor/commands/<name>.md"
+  codebuddy_user:
+    via: "install.ps1 -Target codebuddy  或  ./install.sh --target codebuddy"
+    skills: "~/.codebuddy/skills/<id>/SKILL.md"
+    commands: "~/.codebuddy/commands/<name>.md"
+  codebuddy_project:
+    skills: ".codebuddy/skills/<id>/SKILL.md"
+    commands: ".codebuddy/commands/<name>.md"
   codex_workbuddy:
     note: |
       1. 执行 install.ps1 或 install.sh（用户级或 -ProjectRoot）
@@ -59,6 +105,12 @@ install_targets:
       3. 无 /bsp 快捷键时，开场白 Read SKILL.md 全文
 
 requires:
-  - Cursor 0.4x+（Skills + Custom Commands）或兼容 Agent IDE
+  - Cursor 0.4x+（Skills + Custom Commands）或 CodeBuddy / 兼容 Agent IDE
   - 可选 Superpowers 插件（/bs 头脑风暴；无插件时 /bsp /buc 仍生效）
   - 业务仓库建议有 docs/ 问题台账（如 iot-server）
+
+# ponytail* 为第三方 MIT 技能（Ponytail 5），随包同步以便命令开箱可用
+third_party:
+  - id: ponytail
+    license: MIT
+    note: ponytail / -review / -audit / -debt / -gain / -help 原样同步，本地仅新增命令包装

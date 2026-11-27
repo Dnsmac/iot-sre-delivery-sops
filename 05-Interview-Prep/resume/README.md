@@ -1,55 +1,81 @@
 # 简历文件说明（只看这里）
 
-> 更新：2026-08-28
+> **更新：2026-10-23**
 
-## 你要用哪个？
+## 主线在哪
+
+**`三版/` 是主投线**——按方向分流的三份简历，是后续所有更新的目标。
+**`投递/` 是单版线**——一份通用版，用于不确定方向 / 海投 / 平台默认简历。
+
+两套都从 8-31 母版 `投递/骆峰-Java后端-IoT-k8s-v2.html` 演化而来，口径已同步到今天。
+
+## 三版（主投线）
+
+| 方向 | 用在什么岗 | 文件 | 页数 |
+|------|-----------|------|------|
+| **01 后端平台 Java**（A 类主攻） | 资深 Java 后端 · IoT 平台 · 25K | [`三版/01-后端平台Java/骆峰-资深Java后端IoT-主攻.html`](三版/01-后端平台Java/骆峰-资深Java后端IoT-主攻.html) · [PDF](三版/01-后端平台Java/骆峰-资深Java后端IoT-主攻.pdf) | 2 |
+| **02 IoT 云原生 / 交付**（B 类次攻） | 平台交付 · 云原生 · 信创交付 | [`三版/02-云原生交付/骆峰-IoT云原生交付.html`](三版/02-云原生交付/骆峰-IoT云原生交付.html) · [PDF](三版/02-云原生交付/骆峰-IoT云原生交付.pdf) | 2 |
+| **03 AI 基础设施 / 智能运维** | 后端 / IoT → AI Infra | [`三版/03-AI基础设施/骆峰-IoT-AI基础设施.html`](三版/03-AI基础设施/骆峰-IoT-AI基础设施.html) · [PDF](三版/03-AI基础设施/骆峰-IoT-AI基础设施.pdf) | 2 |
+
+> 03 版有两个前提没做到就不要投：AI 运维助手真跑通 + 能讲清 RAG/向量库/vLLM/Agent/MCP 的取舍。详见 `三版/README.md`。
+
+## 投递（单版线）
 
 | 用途 | 文件 | 说明 |
 |------|------|------|
-| **通用投递 / 甲方转正（主用）** | [`投递/骆峰-Java后端-IoT.pdf`](投递/骆峰-Java后端-IoT.pdf) | 内容最全（含 OpenAPI TPS、ARM64 麒麟、MQTT 水位细节） |
-| **偏 K8s / 交付岗投递** | [`投递/骆峰-Java后端-IoT-k8s.pdf`](投递/骆峰-Java后端-IoT-k8s.pdf) | 突出 k8s 压测排障与国产化交付（原版，留档） |
-| **k8s 优化版（推荐）** | [`投递/骆峰-Java后端-IoT-k8s-v2.pdf`](投递/骆峰-Java后端-IoT-k8s-v2.pdf) | 在 k8s 版基础上补定位标签、拆长句、补关键数字；源文件 [`投递/骆峰-Java后端-IoT-k8s-v2.html`](投递/骆峰-Java后端-IoT-k8s-v2.html) |
-| 改内容 | 对应 `.html` | 改完 HTML 再导出 PDF（命令见下） |
-| **外包平台备案（旧）** | `D:\鸿讯文件\java开发 - 骆峰.pdf` | 鸿讯登记用，**已过时，勿当主简历** |
-| 历史版本 | [`archive/`](archive/) | 迭代备份，勿投（见 [`archive/README.md`](archive/README.md)） |
+| ★ 通用投递 | [`投递/骆峰-IoT云平台后端-2026-10-23.pdf`](投递/骆峰-IoT云平台后端-2026-10-23.pdf) | **2 页 A4**，源文件是同名 `.html` |
+| 母版（不再投） | [`投递/骆峰-Java后端-IoT-k8s-v2.html`](投递/骆峰-Java后端-IoT-k8s-v2.html) | 8-31 版，三版和 10-23 版都从它演化 |
+| 8 月历史变体 | `投递/骆峰-Java后端-IoT*.pdf` | 留档，**不再投递** |
+| 外包平台备案（旧） | `D:\鸿讯文件\java开发 - 骆峰.pdf` | 鸿讯登记用，已过时 |
+
+## 目录
 
 ```text
 05-Interview-Prep/resume/
 ├── README.md                 ← 本文件
-├── 投递/                     ← ★ 对外只用这里
-│   ├── 骆峰-Java后端-IoT.html / .pdf      （通用版）
-│   ├── 骆峰-Java后端-IoT-k8s.pdf          （k8s 版，原版）
-│   ├── 骆峰-Java后端-IoT-k8s-v2.html/.pdf （k8s 优化版）
-│   └── 骆峰-Java后端-IoT-v2.pdf           （历史变体）
+├── 三版/                     ★ 主投线（01 后端 / 02 交付 / 03 AI Infra）
+│   ├── README.md             ← 三版说明 + 各版改法 + 红线
+│   ├── 01-后端平台Java/      骆峰-资深Java后端IoT-主攻.html / .pdf
+│   ├── 02-云原生交付/        骆峰-IoT云原生交付.html / .pdf
+│   └── 03-AI基础设施/        骆峰-IoT-AI基础设施.html / .pdf
+├── 投递/                     ← 单版线（通用版 + 8 月历史变体）
 ├── 甲方备案/                 ← 外包/背调专用口径
-│   └── README.md
 └── archive/                  ← 历史备份，勿投
-    └── README.md + （旧版 html/pdf）
 ```
 
-## 版本区别（一句话）
-
-| 版本 | 写法 |
-|------|----------------|
-| **投递-通用版** | 内容最全：工作经历带定位标签；IoT 项目含 OpenAPI 五接口 TPS、MQTT 水位拒连（eventloop System.gc）、麒麟 ARM64/死 IP 收敛细节 |
-| **投递-k8s 版** | 突出「10 万级 k8s 压测排障（ES NFS / buffer 积压 / Camellia / R2dbc）+ 麒麟离线交付」；工作经历无定位标签 |
-| **投递-k8s-v2（优化版）** | k8s 版基础上：恢复工作经历定位标签；拆「10 万级」长句为 ES/NFS 与中间件连接层两条；补 OpenAPI 五接口 TPS、OOM Dominator 数字、麒麟 ARM64/26 处 IP；压测表述统一为「长稳 96h」 |
-| **甲方备案版** | 拆成 **一家技术 + 谚礼**（与银行流水/劳务协议一致，鸿讯要时用） |
-
-背调若问到 2022 年后主体：口述「同一项目、后期远程、薪资走谚礼」，投递版简历不必写两家。
-
-## 导出 PDF
-
-在项目根目录执行（或浏览器打开 HTML → 打印 → 另存 PDF）：
+## 导出 PDF（路径已核对，`D:/demo` 不是 `D:/project`）
 
 ```powershell
-$html = "file:///D:/project/iot-sre-delivery-sops/05-Interview-Prep/resume/投递/骆峰-Java后端-IoT-k8s-v2.html"
-$pdf  = "D:\project\iot-sre-delivery-sops\05-Interview-Prep\resume\投递\骆峰-Java后端-IoT-k8s-v2.pdf"
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$pdf" "$html"
+$base = "D:\demo\iot-sre-delivery-sops\05-Interview-Prep\resume\三版"
+$cases = @(
+  @{ h="$base\01-后端平台Java\骆峰-资深Java后端IoT-主攻.html"; p="$base\01-后端平台Java\骆峰-资深Java后端IoT-主攻.pdf" },
+  @{ h="$base\02-云原生交付\骆峰-IoT云原生交付.html"; p="$base\02-云原生交付\骆峰-IoT云原生交付.pdf" },
+  @{ h="$base\03-AI基础设施\骆峰-IoT-AI基础设施.html"; p="$base\03-AI基础设施\骆峰-IoT-AI基础设施.pdf" }
+)
+foreach ($c in $cases) {
+  $uri = "file:///" + ($c.h -replace "\\", "/")
+  & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="$($c.p)" "$uri"
+}
 ```
+
+单版线同理，把路径换成 `投递\骆峰-IoT云平台后端-2026-10-23`。
+
+**校验**：三份应各为 **2 页**。导出后页数变了就是内容溢出，别靠肉眼估。
+
+## 2026-10-23 同步的口径（三版 + 单版一致）
+
+| 项 | 改后 |
+|---|---|
+| 工作经历主体 | `中软国际` · Java 高级开发（深开鸿 IoT Meta 平台项目） |
+| 学历 | `本科（自考）` / `大专（统招全日制）` |
+| 简介 | 「常驻深开鸿」 |
+| AI 工具 | Claude Code / Cursor / Copilot，按评审要点审核 AI 生成代码 |
+
+**主体必须写中软**：社保、个税、离职证明都是中软，写深开鸿属信息不实。项目标题保留深开鸿——那是交付物。
 
 ## 更新记录
 
 | 日期 | 动作 |
 |------|------|
-| 2026-08-28 | 新增 k8s 优化版（v2：HTML+PDF）；README 补齐投递各版本说明；根目录旧版 PDF 移入 archive 并加说明 |
+| 2026-10-23 | 明确「三版 = 主投线」；三版与单版同步定稿口径（主体/学历/AI 工具）；三份 PDF 重导均 2 页；修正导出命令里 `D:\project` 的错误路径（实际 `D:/demo`） |
+| 2026-08-28 | 建立通用版 / k8s 版 / v2 三个变体 |

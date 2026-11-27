@@ -8,3 +8,12 @@ middleware/**/target/
 .vscode/
 *.tmp
 /.cursor/
+
+# 编译产物（不属于仓库内容）
+*.class
+*.pyc
+*.pyo
+__pycache__/
+
+# 会话临时脚本
+_*.ps1

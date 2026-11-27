@@ -1,0 +1,48 @@
+原相对路径	文件数	归档原因
+PLAN.md	1	十周总纲 v3.3，排期到 12-15，已被 10-23 日历取代
+项目进度实际步骤.md	1	2026-07-23 的旧执行步骤
+未命名.base	1	Obsidian 空库残留
+docs/今天怎么开始.md	1	v3.2 每日 2h 排课协议，已废
+docs/Cursor指令.md	1	Cursor 固定话术，指向已作废的 09-02 日历
+docs/superpowers	17	历史 spec/plan 设计稿（文档真相源已声明非运行时真相）
+05-Interview-Prep/冲刺日历-2026-09-02.md	1	旧日历（60K，排到 12-15，已作废）
+05-Interview-Prep/冲刺日历-深审计-2026-09-03.md	1	对旧日历的审计，随之作废
+05-Interview-Prep/面试准备实际步骤.md	1	旧版执行步骤
+05-Interview-Prep/简历_草稿.md	1	简历草稿，已被 简历-2026-10-23 取代
+05-Interview-Prep/简历_最终版.md	1	bullet 规格（6 条 4 条空位），不可投
+05-Interview-Prep/IoT主线规划-填空版.md	1	9 月填空模板，未完成且路径已变
+05-Interview-Prep/JD匹配度分析-机器人与IoT平台-2026-09.md	1	9 月 JD 匹配分析
+05-Interview-Prep/深圳岗位地图与IoT概念补课清单-2026-09.md	1	9 月岗位地图
+05-Interview-Prep/黑话补齐-21天计划与JD逐条翻译.md	1	9 月 21 天计划，未执行
+05-Interview-Prep/行业雷达	12	周报停在 2026-W22，无新增
+tools/industry-radar	31	支撑行业雷达的脚本，雷达停更即无用
+03-Observability	2	仅 README + .gitkeep，从未使用
+templates/house	12	城中村租房数据（2.2M），与求职无关
+05-Interview-Prep/resume/archive	15	简历历史迭代（15 个 PDF/HTML，约 3.5M）
+05-Interview-Prep/resume/三版	6	8 月三方向版本
+05-Interview-Prep/resume/甲方备案	1	外包备案说明，指向 D:\鸿讯文件，不对外投
+05-Interview-Prep/口述稿/mock-01-复盘.md	1	空模板，5 份内容相同
+05-Interview-Prep/口述稿/mock-02-复盘.md	1	空模板
+05-Interview-Prep/口述稿/mock-03-复盘.md	1	空模板
+05-Interview-Prep/口述稿/mock-04-复盘.md	1	空模板
+05-Interview-Prep/口述稿/mock-05-复盘.md	1	空模板
+05-Interview-Prep/JD采集/JD-01-IoT大数据平台架构Leader.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-02-IoT-Java后端-数据清洗孪生.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-03-IoT全栈-10万设备5万TPS.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-04-智慧零售IoT-Java.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-05-车联网云平台-Go为主.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-06-AI玩具IoT-Java后端.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-07-IoT-SaaS-Java-backend.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-08-IoT云平台-接入路由规则TSDB.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-09-资深Java-IoT架构-千万级.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-10-IoT开发-SaaS平台重构.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-11-充电桩IoT-运营平台Java.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-12-资深后端Java-深圳-高并发.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-13-光伏监控-IoT后端Modbus.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-14-IoT平台技术负责人-标杆知识体系.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-14-冲刺日历覆盖度对照.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-15-乐木骆PETLIBRO-IoT-SaaS后台-龙岗.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-16-汉熵通信-Java数据接入-龙岗.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-17-嘟都宠物-IoT平台后端-龙岗.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-18-桥介数物-机器人平台后端-深圳.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代
+05-Interview-Prep/JD采集/JD-19-东立机械人-巡检机器人全栈-福田.md	1	2026-09-02/03 采集的 19 份 JD，已由 2026-10-23-在招池取代

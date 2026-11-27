@@ -10,18 +10,27 @@
 #>
 param(
     [switch]$Force,
-    [string]$ProjectRoot = ""
+    [string]$ProjectRoot = "",
+    [ValidateSet("cursor", "codebuddy")]
+    [string]$Target = "cursor"
 )
 
 $ErrorActionPreference = "Stop"
 $SourceRoot = $PSScriptRoot
+$AgentDir = "." + $Target   # ~/.cursor 或 ~/.codebuddy
 
 $SkillIds = @(
     "bsp-orchestrator",
     "buc-orchestrator",
     "code-review",
     "coder",
-    "bsp-large-system"
+    "bsp-large-system",
+    "ponytail",
+    "ponytail-review",
+    "ponytail-audit",
+    "ponytail-debt",
+    "ponytail-gain",
+    "ponytail-help"
 )
 
 $CommandFiles = @(
@@ -29,8 +38,26 @@ $CommandFiles = @(
     "bsp.md",
     "buc.md",
     "code-review.md",
-    "coder.md"
+    "coder.md",
+    "cudec.md",
+    "ponytail.md",
+    "ponytail-review.md",
+    "ponytail-audit.md",
+    "ponytail-debt.md",
+    "ponytail-gain.md",
+    "ponytail-help.md"
 )
+
+# 源文件内统一写 ~/.cursor/，安装时按 Target 改写为对应 Agent 目录
+function Copy-WithAgentPath {
+    param([string]$Src, [string]$Dest)
+    $text = [System.IO.File]::ReadAllText($Src, [System.Text.Encoding]::UTF8)
+    if ($AgentDir -ne ".cursor") {
+        $text = $text -replace '~/\.cursor/', "~/$AgentDir/"
+    }
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Dest, $text, $utf8NoBom)
+}
 
 function Install-SkillsToTarget {
     param(
@@ -49,7 +76,7 @@ function Install-SkillsToTarget {
         New-Item -ItemType Directory -Force -Path $skillDest | Out-Null
 
         if ($Overwrite -or -not (Test-Path $skillFile)) {
-            Copy-Item -Force $skillSrc $skillFile
+            Copy-WithAgentPath -Src $skillSrc -Dest $skillFile
             Write-Host "[OK] Skill -> $skillFile"
         } else {
             Write-Host "[SKIP] Skill exists (use -Force): $skillFile"
@@ -65,7 +92,7 @@ function Install-SkillsToTarget {
         if (-not (Test-Path $cmdSrc)) { throw "Missing: $cmdSrc" }
 
         if ($Overwrite -or -not (Test-Path $cmdDest)) {
-            Copy-Item -Force $cmdSrc $cmdDest
+            Copy-WithAgentPath -Src $cmdSrc -Dest $cmdDest
             Write-Host "[OK] Command -> $cmdDest"
         } else {
             Write-Host "[SKIP] Command exists (use -Force): $cmdDest"
@@ -73,23 +100,24 @@ function Install-SkillsToTarget {
     }
 }
 
-Write-Host "BS/BSP/BUC Skills install from: $SourceRoot"
+Write-Host "BS/BSP/BUC + Ponytail Skills install from: $SourceRoot"
+Write-Host "Target agent dir: ~/$AgentDir"
 Write-Host ""
 
-$userSkills   = Join-Path $env:USERPROFILE ".cursor\skills"
-$userCommands = Join-Path $env:USERPROFILE ".cursor\commands"
+$userSkills   = Join-Path $env:USERPROFILE "$AgentDir\skills"
+$userCommands = Join-Path $env:USERPROFILE "$AgentDir\commands"
 Install-SkillsToTarget -SkillsRoot $userSkills -CommandsRoot $userCommands -Overwrite:$Force
 
 if ($ProjectRoot -ne "") {
     if (-not (Test-Path $ProjectRoot)) { throw "ProjectRoot not found: $ProjectRoot" }
-    $projSkills   = Join-Path $ProjectRoot ".cursor\skills"
-    $projCommands = Join-Path $ProjectRoot ".cursor\commands"
+    $projSkills   = Join-Path $ProjectRoot "$AgentDir\skills"
+    $projCommands = Join-Path $ProjectRoot "$AgentDir\commands"
     Write-Host ""
     Write-Host "Project install: $ProjectRoot"
     Install-SkillsToTarget -SkillsRoot $projSkills -CommandsRoot $projCommands -Overwrite:$Force
 }
 
 Write-Host ""
-Write-Host "Done. Restart Cursor (or new Agent session)."
-Write-Host "Shortcuts: /bs  /bsp  /buc  /code-review  /coder"
+Write-Host "Done. Restart the IDE (or new Agent session)."
+Write-Host "Shortcuts: /bs /bsp /buc /code-review /coder /cudec /ponytail*"
 Write-Host "Docs: $SourceRoot\QUICKSTART.md"

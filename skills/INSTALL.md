@@ -18,14 +18,17 @@ cd D:\demo\iot-sre-delivery-sops\skills
 ```powershell
 .\install.ps1 -Force                                    # 覆盖已存在文件
 .\install.ps1 -ProjectRoot "D:\gerrit\iot-server"       # 同时装到业务仓库
+.\install.ps1 -Target codebuddy                         # 装到 ~/.codebuddy（默认 cursor）
 ```
 
 安装内容：
 
 | 类型 | 路径 |
 |------|------|
-| Skills（5 个） | `%USERPROFILE%\.cursor\skills\{bsp-orchestrator,buc-orchestrator,code-review,coder,bsp-large-system}\SKILL.md` |
-| Commands（5 个） | `%USERPROFILE%\.cursor\commands\{bs,bsp,buc,code-review,coder}.md` |
+| Skills（11 个） | `<agent>\skills\{bsp-orchestrator,buc-orchestrator,code-review,coder,bsp-large-system,ponytail,ponytail-review,ponytail-audit,ponytail-debt,ponytail-gain,ponytail-help}\SKILL.md` |
+| Commands（12 个） | `<agent>\commands\{bs,bsp,buc,code-review,coder,cudec,ponytail,ponytail-review,ponytail-audit,ponytail-debt,ponytail-gain,ponytail-help}.md` |
+
+`<agent>` 默认 `%USERPROFILE%\.cursor`，`-Target codebuddy` 时为 `%USERPROFILE%\.codebuddy`；源文件统一按 `~/.cursor/` 书写，安装时自动改写前缀。
 
 项目级（`-ProjectRoot`）：同上路径，前缀改为 `<ProjectRoot>\.cursor\`。
 
@@ -38,14 +41,18 @@ $SRC = "D:\demo\iot-sre-delivery-sops\skills"
 $SKILLS = "$env:USERPROFILE\.cursor\skills"
 $CMD    = "$env:USERPROFILE\.cursor\commands"
 
-@("bsp-orchestrator","buc-orchestrator","code-review","coder","bsp-large-system") | ForEach-Object {
+@("bsp-orchestrator","buc-orchestrator","code-review","coder","bsp-large-system",
+  "ponytail","ponytail-review","ponytail-audit","ponytail-debt","ponytail-gain","ponytail-help") | ForEach-Object {
   New-Item -ItemType Directory -Force -Path "$SKILLS\$_" | Out-Null
   Copy-Item "$SRC\$_\SKILL.md" "$SKILLS\$_\SKILL.md" -Force
 }
-@("bs","bsp","buc","code-review","coder") | ForEach-Object {
+@("bs","bsp","buc","code-review","coder","cudec",
+  "ponytail","ponytail-review","ponytail-audit","ponytail-debt","ponytail-gain","ponytail-help") | ForEach-Object {
   Copy-Item "$SRC\commands\$_.md" "$CMD\$_.md" -Force
 }
 ```
+
+> 手动复制到 `.codebuddy` 时，需把文件内 `~/.cursor/` 改成 `~/.codebuddy/`；用 `install.ps1 -Target codebuddy` 可自动处理。
 
 ### 验证
 
@@ -155,10 +162,12 @@ chmod +x install.sh
 ## 六、卸载
 
 ```powershell
-@("bsp-orchestrator","buc-orchestrator","code-review","coder","bsp-large-system") | ForEach-Object {
+@("bsp-orchestrator","buc-orchestrator","code-review","coder","bsp-large-system",
+  "ponytail","ponytail-review","ponytail-audit","ponytail-debt","ponytail-gain","ponytail-help") | ForEach-Object {
   Remove-Item -Recurse -Force "$env:USERPROFILE\.cursor\skills\$_" -ErrorAction SilentlyContinue
 }
-@("bs","bsp","buc","code-review","coder") | ForEach-Object {
+@("bs","bsp","buc","code-review","coder","cudec",
+  "ponytail","ponytail-review","ponytail-audit","ponytail-debt","ponytail-gain","ponytail-help") | ForEach-Object {
   Remove-Item -Force "$env:USERPROFILE\.cursor\commands\$_.md" -ErrorAction SilentlyContinue
 }
 ```

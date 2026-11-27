@@ -17,6 +17,19 @@ description: BUC — BSP 修复闭环 + 自动 Code Review；有问题回到 BSP
 | `/bsp` | 分析 → 批准 → 编码 → 落盘 → **停**（等 T7） | 纯分析、方案、台账 |
 | `/buc` | 同上 + **编码后自动 Phase B Code Review** → 有问题 **回到 BSP 交付包** 再修 | **合 Gerrit 的 BUG 修复（默认）** |
 
+**Ponytail / `/cudec` 在链内的位置（v3，按职责定，不得越位）：**
+
+| 阶段 | 是否生效 | 边界 |
+|------|----------|------|
+| Phase A 受理（L0 → 方案 → 交付包） | **生效**：档位决定「方案做多小」；`ultra`（=`/cudec`）在此处先质疑需求 | 质疑的是**需求范围**，不是授权流程；仍须先交付包再等 `批准修复` |
+| Phase A 编码 | **生效**：最小改动、不加没人要的抽象/依赖 | **不得**突破 `bsp-orchestrator` **编码硬门禁 6 条** + Gate 4 全文对账；"省掉 readme 对账" 一律违规 |
+| Phase B Review | **不生效**：走 `code-review`，按需 `/coder` | `/ponytail-review` **口径不同**（查"每行是否必要"），**链路内不调用** |
+| Phase C 衍生 | 同 Phase A | 衍生轮只批表格 + D1–D8 |
+| Phase D 收尾 | 不生效 | 交付结论与文档落盘不受档位影响 |
+
+- 档位口令：`/ponytail lite|full|ultra|off`、`/cudec`（=ultra）；L0 同条写 `ponytail` 亦可
+- **冲突裁决**：稳定性/授权/文档对账 **>** Ponytail。Ponytail 只答「怎么写最小」，**不答**「能不能改」
+
 **Phase B 文档硬规则（BUG 合入）：**
 
 | 情况 | 级别 |
@@ -66,7 +79,7 @@ description: BUC — BSP 修复闭环 + 自动 Code Review；有问题回到 BSP
 - 同条含 **`不分段`** → 覆盖 Gate 3 自动升分段建议（须说明理由）
 - 同条含 **`coder`** / **`coder+`** / **`coder跳过`** → 见 Phase B 深度表（`~/.cursor/commands/coder.md`）
 
-**禁止（v2）：** BUC Phase B 已通过后再对 **同一 commit** 手动 `/code-review` 或 **`/coder`**；新发现须 **Review 衍生 #n+1**。
+**禁止（v3）：** BUC Phase B 已通过后再对 **同一 commit** 手动 `/code-review`、**`/coder`** 或 **`/ponytail-review`**；新发现须 **Review 衍生 #n+1**。链路内**禁用** `/ponytail-audit`（全仓审计会把范围扩到本 BUG 之外）。
 
 **Phase B 深度（`/coder`，按需 — 非默认一律加深）：**
 

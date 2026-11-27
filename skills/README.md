@@ -1,7 +1,7 @@
 # BS / BSP / BUC Skills 分发包
 
-> **用途**：给同事 / Codex / Workbuddy 一键安装 **BUG 修复编排 + Review 闭环**。  
-> **快捷键**：`/bs` · `/bsp` · `/buc` · `/code-review` · `/coder`  
+> **用途**：给同事 / Codex / Workbuddy 一键安装 **BUG 修复编排 + Review 闭环 + Ponytail 最小改动**。  
+> **快捷键**：`/bs` · `/bsp` · `/buc` · `/code-review` · `/coder` · `/cudec` · `/ponytail*`  
 > **版本**：见 [`manifest.yaml`](manifest.yaml)
 
 ---
@@ -41,7 +41,16 @@
 /buc         → /bsp + 自动 Code Review → 有问题回 BSP（合 Gerrit 默认）
 /code-review → 标准只读 Review
 /coder       → 五维深度 Review（热路径/多模块时加深）
+
+/cudec       → Ponytail ultra（最小改动 + 先质疑需求）
+/ponytail    → 档位开关 lite|full|ultra|off（会话内生效）
+/ponytail-review → 单次改动只读评审（每行是否必要）
+/ponytail-audit  → 全仓只读审计（一次性）
+/ponytail-debt   → shortcut: 技术债台账
+/ponytail-gain / -help → 基准数字 / 速查卡
 ```
+
+**Ponytail 与 BSP/BUC 的位置**（`/buc` 内有完整表）：Phase A 受理与编码阶段生效（不改变授权红线、不豁免编码硬门禁 6 条与 Gate 4）；Phase B Review **不生效**，链路内不调 `/ponytail-review`、禁用 `/ponytail-audit`。
 
 ---
 
@@ -58,7 +67,9 @@ skills/
 ├── code-review/SKILL.md
 ├── coder/SKILL.md
 ├── bsp-large-system/SKILL.md     ← 已废弃，重定向 bsp-orchestrator
-├── commands/                     ← /bs /bsp /buc 等快捷键
+├── ponytail/SKILL.md             ← 最小改动档位（第三方 MIT）
+├── ponytail-{review,audit,debt,gain,help}/SKILL.md
+├── commands/                     ← /bs /bsp /buc /cudec /ponytail* 等快捷键
 ├── templates/
 └── for-agents/
     ├── AGENTS.snippet.md         ← Codex / Workbuddy / 通用 Agent
@@ -75,9 +86,10 @@ skills/
 git pull   # 或 clone iot-sre-delivery-sops
 cd skills
 .\install.ps1 -Force
+.\install.ps1 -Force -Target codebuddy   # CodeBuddy 用户级
 ```
 
-装到 `%USERPROFILE%\.cursor\skills\` 和 `commands\`。
+装到 `%USERPROFILE%\.cursor\skills\` 和 `commands\`（`-Target codebuddy` 则装到 `%USERPROFILE%\.codebuddy\`，源文件里的 `~/.cursor/` 会自动改写为 `~/.codebuddy/`）。
 
 ### 方式 B：业务仓库项目级（团队共享）
 

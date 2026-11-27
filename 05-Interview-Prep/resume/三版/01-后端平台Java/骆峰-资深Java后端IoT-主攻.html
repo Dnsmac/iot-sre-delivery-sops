@@ -56,7 +56,7 @@
   .project li { margin: .75mm 0; font-size: 9.3pt; }
   .project li::marker { color: var(--accent); }
   .project li b { color: #0a3d30; }
-  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 8mm; font-size: 9.3pt; }
+  .edu { display: grid; grid-template-columns: 1fr; gap: .8mm; font-size: 9.3pt; }
   @page { size: A4; margin: 8mm 10mm; }
   @media print { .page { width: auto; padding: 0; } }
 </style>
@@ -77,22 +77,24 @@
 
   <div class="summary">
     
-    11 年 Java。2025 年起在深开鸿 IoT Meta 平台，日常改 iot-server 等核心服务；GIIC（CoAP-TCP）15 万长连接压测负责网关侧，20 万级级联压测（docker）优化；另有 OpenAPI/OOM 排障和麒麟 K8s 离线交付。2021～2024 带 6～8 人做虚拟商品 ERP，300+ 商户、日峰值流水 3000 万+。更早做过社区 App（3 年）和数字名片（2 年）。
+    11 年从业、Java 后端 5 年+。2025 年起常驻深开鸿，负责 IoT Meta 平台核心服务；GIIC（CoAP-TCP）15 万长连接压测负责网关侧，20 万级级联压测（docker）优化；另有 OpenAPI/OOM 排障和麒麟 K8s 离线交付。2020～2024 带 6～8 人做虚拟商品 ERP，300+ 商户、日峰值流水 3000 万+。更早做过社区 App（3 年）和数字名片（2 年）。
   </div>
   <section>
     <h2>核心技能</h2>
     <ul class="skill-list">
-      <li>Java / Spring Cloud Alibaba；IoT：MQTT/CoAP-TCP 接入、物模型、规则告警、Pulsar 级联、北向 OpenAPI</li>
+      <li>Java / Spring Boot；IoT：MQTT/CoAP-TCP 接入、物模型、规则告警、Pulsar 级联、北向 OpenAPI</li>
       <li>中间件：Redis、Elasticsearch、Pulsar、MySQL/达梦、RocketMQ；K8s 部署适配、资源配额和 HPA</li>
       <li>压测与排障：JMeter、JVM MAT、SkyWalking、ELK、Grafana/Loki；长连接、写入 IO、连接池和堆内存问题定位</li>
+      <li><b>AI 辅助开发</b>：Claude Code / Cursor / Copilot 辅助编码与排障，按评审要点审核 AI 生成代码</li>
       <li>团队：带过 6～8 人（含招聘），负责选型/架构评审/发布回滚；有单体拆微服务、供应商对接和高并发交易链路经验</li>
     </ul>
   </section>
   <section>
     <h2>工作经历</h2>
     <ul class="timeline">
-      <li><div class="date">2025.01 — 至今</div><div class="job"><b>深开鸿</b> · Java 高级开发（IoT Meta 平台）<span class="note">— iot-server · 接入网关 · 压测 · 线上排障 · K8s 交付</span></div></li>
-      <li><div class="date">2021.03 — 2024.09</div><div class="job"><b>深圳市一家技术科技有限公司</b> · 研发主管 / Java 组长<span class="note">— 虚拟商品 ERP · 带 6～8 人 · 2022 年后远程续作同一项目</span></div></li>
+      <li><div class="date">2025.01 — 至今</div><div class="job"><b>中软国际</b> · Java 高级开发（深开鸿 IoT Meta 平台项目）<span class="note">— IoT 云平台核心服务 · 接入网关 · 压测 · 线上排障 · K8s 交付</span></div></li>
+      <li><div class="date">2020.10 — 2022.12</div><div class="job"><b>深圳市一家技术科技有限公司</b> · 研发主管 / Java 组长<span class="note">— 虚拟商品 ERP · 带 6～8 人</span></div></li>
+      <li><div class="date">2023.01 — 2024.09</div><div class="job">同上 · 项目制技术合作（远程）<span class="note">— 继续负责 ERP 核心链路维护与新需求</span></div></li>
       <li><div class="date">2018.07 — 2020.09</div><div class="job"><b>深圳微脉科技有限公司</b> · Java 高级开发 / 组长<span class="note">— 数字名片 · 客户端 API / 推送 / 微服务拆分</span></div></li>
       <li><div class="date">2015.07 — 2018.06</div><div class="job"><b>人人都是产品经理社区</b> · Java 开发<span class="note">— App/运营后台 · Solr 搜索 · 微服务化</span></div></li>
     </ul>
@@ -102,21 +104,22 @@
     <div class="project">
       <div class="project-head"><div class="name">IoT 数字化 Meta 平台（深开鸿）</div><div class="period">2025.01 — 至今</div></div>
       <div class="project-meta">智慧城市 / 产业数字化 · K8s 单集群 30+ Java 服务 · MySQL 三主 / Redis / ES / Pulsar 集群</div>
-      <div class="project-tech"><b>技术栈</b>：Spring Cloud Alibaba · MQTT/CoAP-TCP · 物模型 · 规则引擎 · Redis · ES · Pulsar · MySQL/达梦 · K8s · Harbor · Grafana/Loki</div>
+      <div class="project-tech"><b>技术栈</b>：MQTT/CoAP-TCP · 物模型 · 规则引擎 · Redis · ES · Pulsar · MySQL/达梦 · K8s · Harbor · Grafana/Loki</div>
       <ul>
-        <li>平时主要维护 iot-server（内嵌 MQTT、EventBus、级联转发）和 CoAP-TCP 接入网关。线上曾出现连接风暴，查下来是 eventloop 里误调 System.gc，堆一高就开始拒连；加了连接上限并扩 Pod 后恢复。</li>
+        <li>平时主要维护 IoT 云平台主服务（内嵌 MQTT、EventBus、级联转发）和 CoAP-TCP 接入网关。线上曾出现连接风暴，查下来是 eventloop 里误调 System.gc，堆一高就开始拒连；加了连接上限并扩 Pod 后恢复。</li>
         <li>GIIC 15 万压测（CoAP-TCP）：改连接模型（队列、进程内 L1 缓存、Token 迁 Redis、批量落库），Nginx 按源 IP+端口做粘滞，让连接在 iot 节点间更均匀。Linux 内核参数、MySQL my.cnf 也一起调整优化。压测前几千在线就挂，最终 15 万设备连续跑满 4 天。
           </li>
         <li>20 万级设备压测（docker）：Pulsar 租户/命名空间/分区，消费者和分区数据需要对上（多消费者不能抢同一分区），ES 热索引 refresh、副本和应用写入缓冲也要一起看。规模上来时线上 OOM 过，定位后扩容调参，压测侧 20 万设备跑满 7 天（7×24h）。</li>
-        <li>10 万级设备压测（k8s）： 写入链路 CPU 没打满但 ES write 线程堵死——data 盘走 NFS，IO 跟不上，单 Pod 消息堆到几十 G，属性历史比实时慢两三个小时。另排查过 NodeLocal DNS 偶发超时、Redis 代理和 R2dbc 拿连接慢，调池参数后写入恢复。 </li>
+        <li>10 万级设备压测（k8s）： 写入链路 CPU 没打满但 ES write 线程堵死——data 盘走 NFS，IO 跟不上，单 Pod 消息堆到几十 G，属性历史比实时慢两三个小时。另排查过 NodeLocal DNS 偶发超时、Redis 代理连接池超时；后按物理索引拆 bulk，落地 65.6k→119k docs/s（+81.5%），并确认瓶颈是 Pod→ELB→ES 约 30MB/s 链路而非 ES 服务端。</li>
+        <li>达梦环境「建连即池满」：21 条 MQTT 连接 15 秒打满 5 个 Pod 共 1280 条库连接，而库侧 TRXWAIT=0、几乎全空闲。jstack 定位 64 个 reactor 公共调度线程中 36 个阻塞在 JDBC 驱动读大字段；同设备对照实测只取所需列 9ms、整行 383ms（42 倍），真凶是单行约 375KB 的 derive_metadata，而不是原先以为的 configuration（仅 255 字符）。热路径改列投影后单行 383→9ms，但加压仍复现——同链另有 5 处整行读未改。</li>
         <li>OpenAPI 压测有几条核心接口不达标：拓扑侧约 78 TPS，端到端读写只有十几 TPS。主要是缓存 TTL 太短、物模型节点反复解析；加了 Caffeine 元数据缓存和合并加载后改善。</li>
-        <li>线上 OOM及BUG排查 ： 先看监控/链路/日志，如无法定位再 jmap dump，用 Eclipse MAT 分析，尽量找到具体配置或代码。 使用 MAT 看过一次 OOM 场景 ，5050 台设备物模型缓存无上限，单占堆 78%（Dominator 约 5.66GiB），改成 Caffeine 限大小和过期；ES 慢写、Redis 超时也是同一套思路，先分层再落到配置或代码。</li>
+        <li>线上 OOM及BUG排查 ： 先看监控/链路/日志，如无法定位再 jmap dump，用 Eclipse MAT 分析，尽量找到具体配置或代码。 使用 MAT 看过一次 OOM 场景 ，5050 台设备物模型缓存无上限，单占堆 78%（Dominator 约 5.66GiB），改成 Caffeine 限大小和过期；另一轮 42G 堆先按 OOM 查，最后定性是 liveness 探针超时被杀（173 次 FGC、累计停顿 627s），operator 缓存上限 1.2 万低于工作集 10.5 万，调到 12 万后 FGC 105→0~4。</li>
         <li>麒麟 V10 离线 K8s（v1.26，X86+ARM64）：K8s/依赖/中间件（Harbor、Pulsar、Redis、MinIO）离线包；脚本一键部署 IoT 与可观测子系统，多现场复用。</li>
       </ul>
     </div>
     <div class="project">
-      <div class="project-head"><div class="name">ERP 虚拟商品进销存云平台</div><div class="period">2021.03 — 2024.09</div></div>
-      <div class="project-meta">研发主管 · 6～8 人 · 权益卡/话费/加油卡/游戏充值 · 300+ 商户、100+ 企业在用 · 日峰值 3000 万+ / 日均 100 万+ · 2022 年后远程续作</div>
+      <div class="project-head"><div class="name">ERP 虚拟商品进销存云平台</div><div class="period">2020.10 — 2024.09</div></div>
+      <div class="project-meta">研发主管 · 6～8 人 · 权益卡/话费/加油卡/游戏充值 · 300+ 商户、100+ 企业在用 · 日峰值 3000 万+ · 2023.01 起远程项目制合作</div>
       <div class="project-tech"><b>技术栈</b>：Spring Cloud Alibaba · Nacos · Gateway · Sentinel · Seata · RocketMQ/Kafka · MySQL · Redis · SkyWalking · ELK · Nginx</div>
       <ul>
         <li>带 6～8 人（含招聘），负责选型、架构评审和代码审核。把单体拆成客户端/供应商/后台/H5/推送 5 个服务，Gateway 鉴权 + Nacos 治理，发布从周级提到日级。</li>
@@ -164,8 +167,8 @@
   <section>
     <h2>教育经历</h2>
     <div class="edu">
-      <div>2022.09 — 2025.06　<b>广州软件学院</b> · 软件技术 · 本科</div>
-      <div>2012.09 — 2015.06　<b>广州康大职业技术学院</b> · 软件技术 · 大专</div>
+      <div>2022.09 — 2025.06　<b>广州软件学院</b> · 软件技术 · <b>本科（自考）</b></div>
+      <div>2012.09 — 2015.06　<b>广州康大职业技术学院</b> · 软件技术 · <b>大专（统招全日制）</b></div>
     </div>
   </section>
 </div>
