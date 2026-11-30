@@ -219,7 +219,7 @@
         <li>设备上报经 EventBus 分发，时序写 ES、最新态写 MySQL；规则触发、告警通知链路做<b>异步化、批量消费、幂等与重试</b>，降低峰值对核心库冲击。</li>
         <li>GIIC CoAP-TCP 压测：连接级队列隔离（per-connection）、进程内 L1 热点缓存、Token 迁 Redis、异步批量落库；协同 Nginx/内核参数与 MySQL 生产档，<b>15 万在线连续长稳 96h（4×24h）</b>，由数千即失败、14 万卡点推到达标。</li>
         <li><b>20 万级设备压测（docker · 协助）</b>：协助定位级联消息、Pulsar 消费与 ES 写入瓶颈；调热索引 refresh/副本、应用写入缓冲与存储 IO。</li>
-        <li><b>10 万级设备压测（k8s · 参与）— 存储/写入链路</b>：主机资源未打满但 ES write 线程排队，定位 data 盘 <b>NFS 写等 IO</b>；写入缓冲大面积积压（<b>约 155GB</b>）；按物理索引<b>拆 bulk 后落地 65.6k→119k docs/s（+81.5%）</b>，并确认真瓶颈是 Pod→ELB→ES <b>约 30MB/s 链路</b>而非 ES 服务端。</li>
+        <li><b>10 万级设备压测（k8s · 参与）— 存储/写入链路</b>：主机资源未打满但 ES write 线程排队，定位 data 盘 <b>NFS 写等 IO</b>；写入缓冲大面积积压（<b>约 155GB</b>）；按物理索引<b>拆 bulk 后落地 65.6k→119k docs/s（+81.5%）</b>，并确认真瓶颈是 Pod→ELB→ES <b>约 30MB/s 链路</b>而非 ES 服务端；定位分区分配 bug（第三分片零写入），改 floorMod 算法，<b>待发版验证</b>。</li>
         <li><b>压测期中间件连接层</b>：排查 <b>Redis 代理</b>连接池超时（上游窄路/假连接）、<b>MySQL R2dbc</b> 连接获取超时与 Pod 共置内存争抢，分层给出直连 Cluster 与反亲和建议。</li>
         <li><b>达梦「建连即池满」定位</b>：<b>21 条</b> MQTT 连接 15 秒打满 5×256 库连接，库侧 <b>TRXWAIT=0</b> 几乎全空闲；<b>jstack</b> 定位 64 个 reactor 公共调度线程中 <b>36 个</b>阻塞在 JDBC 驱动读大字段；同设备对照 <b>投影 9ms vs 整行 383ms（42 倍）</b>，真凶是单行约 <b>375KB</b> 的 derive_metadata；热路径改列投影后单行 <b>383→9ms</b>，但加压仍复现（同链另有 5 处整行读未改）。</li>
         <li>北向 OpenAPI 五接口压测：定位缓存 TTL 过短与物模型节点重复解析，落地 <b>Caffeine 元数据缓存（single-flight）</b>、拓扑 TTL 与合并加载；区分缓存命中 vs 真等设备回包。</li>

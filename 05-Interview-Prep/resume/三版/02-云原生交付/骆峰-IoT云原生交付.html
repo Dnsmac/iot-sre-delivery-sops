@@ -66,7 +66,7 @@
   </div>
 
   <div class="summary">
-    <b>11 年从业、Java 后端 5 年+</b>，近年常驻深开鸿，在 <b>IoT Meta 平台</b>专注<b>云原生落地与国产化交付</b>：K8s 单集群 30+ 服务、<b>麒麟 V10 完全离线</b>（X86+ARM64）、HPA/Ingress/可观测部署；支撑 <b>15 万长连接连续长稳 96h</b>、10/20 万级设备压测（参与/协助）并定位存储与中间件瓶颈；OOM 5.7G/8G 堆定位。此前任研发主管，建 Nginx+Keepalived 高可用、SkyWalking/ELK 可观测与告警体系。
+    <b>11 年从业、Java 后端 5 年+</b>，近年常驻深开鸿，在 <b>IoT Meta 平台</b>专注<b>云原生落地与国产化交付</b>：K8s 单集群 30+ 服务、<b>麒麟 V10 完全离线</b>（X86+ARM64）、HPA/Ingress/可观测部署；支撑 <b>15 万长连接连续长稳 96h</b>、10/20 万级设备压测（参与/协助），<b>ES 写链路与达梦池满根因定位</b>、liveness/缓存上限排障。此前任研发主管，建 Nginx+Keepalived 高可用、SkyWalking/ELK 可观测与告警体系。
   </div>
 
   <section>
@@ -102,11 +102,12 @@
       <div class="project-tech"><b>技术栈</b>：K8s · Docker · Harbor · 麒麟 V10 · MQTT/CoAP-TCP · Pulsar · Redis · ES · MySQL/达梦 · Prometheus/Grafana/Loki</div>
       <ul>
         <li>麒麟 V10 完全离线 K8s（v1.26，X86+ARM64）交付：Harbor/Redis/Pulsar/minio 镜像闭包，处理 ARM64 64KB 页、Pulsar JWT、containerd 私库等现场问题；IoT 与可观测子系统一键部署（26 处死 IP 收敛 settings.env、镜像预检、HPA、Ingress catch-all），多现场复用验收。</li>
-        <li>10 万级设备压测（k8s · 参与）— 存储/写入链路：主机资源未打满但 ES write 线程排队，定位 data 盘 NFS 写等 IO；IoT 云平台侧 elasticsearch-buffer 每 pod 约 30G、合计约 155GB 积压，属性历史落后实时态 2～3 小时；协助热索引 replicas=0、refresh 调优。</li>
-        <li>压测期中间件连接层：排查 Camellia Redis 代理连接池超时（上游窄路/假连接）、MySQL R2dbc 连接获取超时与 Pod 共置内存争抢，分层给出直连 Cluster、池参数与反亲和建议。</li>
+        <li><b>10 万级设备压测（k8s · 参与）— 存储/写入链路</b>：主机资源未打满但 ES write 线程排队，定位 data 盘 <b>NFS 写等 IO</b>；写入缓冲大面积积压（<b>约 155GB</b>）；按物理索引<b>拆 bulk 后落地 65.6k→119k docs/s（+81.5%）</b>，并确认真瓶颈是 Pod→ELB→ES <b>约 30MB/s 链路</b>而非 ES 服务端；定位分区分配 bug（第三分片零写入），改 floorMod 算法，<b>待发版验证</b>。</li>
+        <li><b>压测期中间件连接层</b>：排查 <b>Redis 代理</b>连接池超时（上游窄路/假连接）、<b>MySQL R2dbc</b> 连接获取超时与 Pod 共置内存争抢，分层给出直连 Cluster 与反亲和建议。</li>
+        <li><b>达梦「建连即池满」定位</b>：<b>21 条</b> MQTT 连接 15 秒打满 5×256 库连接，库侧 <b>TRXWAIT=0</b> 几乎全空闲；<b>jstack</b> 定位 64 个 reactor 公共调度线程中 <b>36 个</b>阻塞在 JDBC 驱动读大字段；同设备对照 <b>投影 9ms vs 整行 383ms（42 倍）</b>，真凶是单行约 <b>375KB</b> 的 derive_metadata；热路径改列投影后单行 <b>383→9ms</b>，但加压仍复现（同链另有 5 处整行读未改）。</li>
         <li>GIIC CoAP-TCP 压测，负责网关连接模型与协议热路径：连接级队列隔离（per-connection）、进程内 L1 热点缓存、Token 迁 Redis、异步批量落库；协同 Nginx/内核参数与 MySQL 生产档，15 万在线连续长稳 96h（4×24h），由数千即失败、14 万卡点推到达标。</li>
         <li>20 万级设备压测（docker · 协助）：协助定位级联消息、Pulsar 消费与 ES 写入瓶颈；调热索引 refresh/副本、应用写入缓冲与存储 IO。</li>
-        <li>线上 OOM 排查：MAT 定位约 5050 台设备物模型无界缓存占 5.7G/8G 堆（Dominator 约 5.66GiB、占堆 78%），改 Caffeine 上限/过期/注销失效；参与 ES 慢写、Redis 代理超时等分层排障。</li>
+        <li>线上 OOM 排查：MAT 定位设备物模型无界缓存占堆约 <b>78%</b>（只增不减），改 <b>Caffeine 上限/过期/注销失效</b>；另一轮 42G 堆定性为 <b>liveness 探针超时被杀</b>（173 次 FGC、累计停顿 627s），operator 缓存上限 1.2 万 &lt; 工作集 10.5 万，调到 12 万后 <b>FGC 105→0~4</b>。</li>
         <li>维护 MQTT 与 CoAP-TCP 接入网关；排查连接风暴与堆内存水位拒连（MQTT eventloop 触发 System.gc 误判案例），配合连接上限、水位阈值与 Pod 扩容恢复稳定。</li>
       </ul>
     </div>

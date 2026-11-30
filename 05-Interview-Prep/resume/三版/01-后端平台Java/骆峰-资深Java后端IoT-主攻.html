@@ -110,7 +110,7 @@
         <li>GIIC 15 万压测（CoAP-TCP）：改连接模型（队列、进程内 L1 缓存、Token 迁 Redis、批量落库），Nginx 按源 IP+端口做粘滞，让连接在 iot 节点间更均匀。Linux 内核参数、MySQL my.cnf 也一起调整优化。压测前几千在线就挂，最终 15 万设备连续跑满 4 天。
           </li>
         <li>20 万级设备压测（docker）：Pulsar 租户/命名空间/分区，消费者和分区数据需要对上（多消费者不能抢同一分区），ES 热索引 refresh、副本和应用写入缓冲也要一起看。规模上来时线上 OOM 过，定位后扩容调参，压测侧 20 万设备跑满 7 天（7×24h）。</li>
-        <li>10 万级设备压测（k8s）： 写入链路 CPU 没打满但 ES write 线程堵死——data 盘走 NFS，IO 跟不上，单 Pod 消息堆到几十 G，属性历史比实时慢两三个小时。另排查过 NodeLocal DNS 偶发超时、Redis 代理连接池超时；后按物理索引拆 bulk，落地 65.6k→119k docs/s（+81.5%），并确认瓶颈是 Pod→ELB→ES 约 30MB/s 链路而非 ES 服务端。</li>
+        <li>10 万级设备压测（k8s）： 写入链路 CPU 没打满但 ES write 线程堵死——data 盘走 NFS，IO 跟不上，单 Pod 消息堆到几十 G，属性历史比实时慢两三个小时。另排查过 NodeLocal DNS 偶发超时、Redis 代理连接池超时；后按物理索引拆 bulk，落地 65.6k→119k docs/s（+81.5%），并确认瓶颈是 Pod→ELB→ES 约 30MB/s 链路而非 ES 服务端；定位物理索引分区倾斜（第三分片零写入），改 floorMod 分配算法，<b>待发版验证</b>。</li>
         <li>达梦环境「建连即池满」：21 条 MQTT 连接 15 秒打满 5 个 Pod 共 1280 条库连接，而库侧 TRXWAIT=0、几乎全空闲。jstack 定位 64 个 reactor 公共调度线程中 36 个阻塞在 JDBC 驱动读大字段；同设备对照实测只取所需列 9ms、整行 383ms（42 倍），真凶是单行约 375KB 的 derive_metadata，而不是原先以为的 configuration（仅 255 字符）。热路径改列投影后单行 383→9ms，但加压仍复现——同链另有 5 处整行读未改。</li>
         <li>OpenAPI 压测有几条核心接口不达标：拓扑侧约 78 TPS，端到端读写只有十几 TPS。主要是缓存 TTL 太短、物模型节点反复解析；加了 Caffeine 元数据缓存和合并加载后改善。</li>
         <li>线上 OOM及BUG排查 ： 先看监控/链路/日志，如无法定位再 jmap dump，用 Eclipse MAT 分析，尽量找到具体配置或代码。 使用 MAT 看过一次 OOM 场景 ，5050 台设备物模型缓存无上限，单占堆 78%（Dominator 约 5.66GiB），改成 Caffeine 限大小和过期；另一轮 42G 堆先按 OOM 查，最后定性是 liveness 探针超时被杀（173 次 FGC、累计停顿 627s），operator 缓存上限 1.2 万低于工作集 10.5 万，调到 12 万后 FGC 105→0~4。</li>

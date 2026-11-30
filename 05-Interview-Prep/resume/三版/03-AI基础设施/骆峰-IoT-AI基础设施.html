@@ -116,7 +116,8 @@
         <li>维护 MQTT 与 CoAP-TCP 接入网关；排查连接风暴与堆内存水位拒连（MQTT eventloop 触发 System.gc 误判），配合连接上限、水位阈值与 Pod 扩容恢复稳定。</li>
         <li>麒麟 V10 完全离线 K8s（v1.26，X86+ARM64）交付：Harbor/Redis/Pulsar/minio 闭包，处理 ARM64 64KB 页、Pulsar JWT、containerd 私库；IoT 与可观测子系统一键部署（26 处死 IP 收敛 settings.env、镜像预检、HPA、Ingress catch-all）。</li>
         <li>GIIC CoAP-TCP 压测，负责网关连接模型与协议热路径：连接级队列隔离（per-connection）、进程内 L1 热点缓存、Token 迁 Redis、异步批量落库；15 万在线连续长稳 96h（4×24h）。</li>
-        <li>线上 OOM 排查：MAT 定位约 5050 台设备物模型无界缓存占 5.7G/8G 堆（Dominator 约 5.66GiB、占堆 78%），改 Caffeine 上限/过期/注销失效；参与 ES 慢写、Redis 代理超时等分层排障。</li>
+        <li><b>10 万级 K8s 压测（参与）— 数据写入链路</b>：按物理索引拆 bulk 后 ES 落地 <b>65.6k→119k docs/s（+81.5%）</b>，确认真瓶颈为 Pod→ELB→ES <b>约 30MB/s</b>；达梦「建连即池满」根因定位（reactor 线程阻塞读大字段，投影 <b>383→9ms</b>，加压仍复现）。</li>
+        <li>线上 OOM 排查：MAT 定位设备物模型无界缓存占堆约 <b>78%</b>，改 Caffeine 上限/过期；另一轮定性为 <b>liveness 探针超时</b>（173 次 FGC、停顿 627s），operator 缓存上限调整后 <b>FGC 105→0~4</b>。</li>
       </ul>
     </div>
 

@@ -25,6 +25,7 @@
 | [`cases/kh-iot-server-operatorCache-OOM-2026-08-17/`](cases/kh-iot-server-operatorCache-OOM-2026-08-17/) | **v3 堆 OOM 卡死**：5050 台 × operatorCache 无界 · MAT Dominator 5.7G |
 | [`cases/openapi-superdevice-tps-2026-08/`](cases/openapi-superdevice-tps-2026-08/) | OpenAPI 五接口 TPS 分层优化（拓扑缓存 / 物模型节点缓存） |
 | [`cases/es-nfs-write-bottleneck-2026-08/`](cases/es-nfs-write-bottleneck-2026-08/) | 压测期 ES 写 NFS + iot buffer/dead |
+| [`华为云压测优化-归档复盘-20261127/`](华为云压测优化-归档复盘-20261127/) | **华为云 CCE 专项结项**（L0–L4 SOP · 13 绕路 · 否证台账；本仓镜像，与 iot-server 文档分离） |
 | [`../05-Interview-Prep/stories/压测与性能优化证据.md`](../05-Interview-Prep/stories/压测与性能优化证据.md) | 面试故事草稿 |
 
 路径：[`../05-Interview-Prep/学习路径与面试串讲.md`](../05-Interview-Prep/学习路径与面试串讲.md)
