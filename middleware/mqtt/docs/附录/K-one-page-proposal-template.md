@@ -1,6 +1,6 @@
 # 附录 K：MQTT 方案改造一页纸（模板）
 
-> 配合 [B13 推动改造策略](../02-开发篇/B13-advocacy-change-strategy.md) 与 [P4 迁移项目](../../实战项目/P4-migrate-qos-topic.md) 使用。  
+> 配合 [B13 推动改造策略](../02-开发篇/B13-advocacy-change-strategy.md) 与 [P4 迁移项目](../实战项目/P4-migrate-qos-topic.md) 使用。  
 > **复制本节到评审文档，删除说明性括号。**
 
 ---
@@ -114,4 +114,4 @@
 
 ## 相关
 
-- [B13](../02-开发篇/B13-advocacy-change-strategy.md) | [P4](../../实战项目/P4-migrate-qos-topic.md) | [Part D INDEX](../04-问题百科/INDEX.md)
+- [B13](../02-开发篇/B13-advocacy-change-strategy.md) | [P4](../实战项目/P4-migrate-qos-topic.md) | [Part D INDEX](../04-问题百科/INDEX.md)

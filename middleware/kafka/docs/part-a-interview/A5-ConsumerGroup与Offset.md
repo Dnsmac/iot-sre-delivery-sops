@@ -1,7 +1,7 @@
 # A5 Consumer Group 与 Offset
 
 > 优先级: **P1 必学** | 预计 35 分钟  
-> 对照 Pulsar：[A5 订阅模式](../../pulsar/docs/part-a-interview/A5-订阅模式.md)
+> 对照 Pulsar：[A5 订阅模式](../../../pulsar/docs/part-a-interview/A5-订阅模式.md)
 
 ## 核心概念
 

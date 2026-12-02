@@ -29,4 +29,4 @@
 | `interview/MetalLB_面试题清单.md` | 面试题（自测打勾） |
 | `interview/answers/MetalLB_答案.md` | 答案（忘词查阅） |
 
-提交：手册 §8 → [`docs/Cursor指令.md`](../docs/Cursor指令.md) 里的【W1作业提交】
+提交：手册 §8 → [`docs/Cursor指令.md`](../_archive/docs/Cursor指令.md) 里的【W1作业提交】

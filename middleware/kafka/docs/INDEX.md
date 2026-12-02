@@ -1,6 +1,6 @@
 # Kafka 学习索引
 
-> 面试 **P1** → 开发 **P2** → 扩展 **P3** | 结构对齐 [pulsar/docs/INDEX.md](../pulsar/docs/INDEX.md)
+> 面试 **P1** → 开发 **P2** → 扩展 **P3** | 结构对齐 [pulsar/docs/INDEX.md](../../pulsar/docs/INDEX.md)
 
 ## 从这里开始
 

@@ -29,4 +29,4 @@
 
 ## 相关
 
-- [P1 消息丢失](../part-d-problems/P1-消息丢失.md) | [P2 重复消费](../part-d-problems/P2-重复消费.md)
+- [P1 消息丢失](../../../pulsar/docs/part-d-problems/P1-消息丢失.md) | [P2 重复消费](../../../pulsar/docs/part-d-problems/P2-重复消费.md)

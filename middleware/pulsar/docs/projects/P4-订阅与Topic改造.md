@@ -57,7 +57,7 @@ docker exec pulsar-standalone bin/pulsar-admin topics stats persistent://<tenant
 
 记录：`msgRateIn`、`msgRateOut`、各 subscription 的 `backlog`。
 
-可选：运行 [SharedOrderingDemo](../examples/java/pulsar-troubleshooting/src/main/java/com/demo/pulsar/trouble/SharedOrderingDemo.java) 对比 Key_Shared（本地 Standalone）。
+可选：运行 [SharedOrderingDemo](../../examples/java/pulsar-troubleshooting/src/main/java/com/demo/pulsar/trouble/SharedOrderingDemo.java) 对比 Key_Shared（本地 Standalone）。
 
 **产出：** 填 [附录 K](../appendices/K-方案一页纸模板.md) 第 1~3 节。
 

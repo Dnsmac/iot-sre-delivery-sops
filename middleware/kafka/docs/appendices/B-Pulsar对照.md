@@ -1,6 +1,6 @@
 # 附录 B：Pulsar ↔ Kafka 对照表
 
-> 深度：面试 P1 | 与 [pulsar/附录 B](../../pulsar/docs/appendices/B-Kafka对照.md) **互为镜像**  
+> 深度：面试 P1 | 与 [pulsar/附录 B](../../../pulsar/docs/appendices/B-Kafka对照.md) **互为镜像**  
 > 现网口径：设备 MQTT → **EventBus**；中间件若用 **Pulsar**，本表用于 **JD 写 Kafka 时的 30 秒防御**
 
 ---
@@ -77,9 +77,9 @@ Kafka:  Producer → Broker(分区日志本地盘) → Consumer
 | 现象 | Pulsar 文档 | Kafka 文档 |
 |------|-------------|--------------|
 | 积压 | [pulsar P4](../../pulsar/docs/part-d-problems/P4-积压.md) | [P4 积压](../part-d-problems/P4-积压.md) |
-| 重复消费 | pulsar P2 | [P2](part-d-problems/P2-重复消费.md) |
-| 消息丢失 | pulsar P1 | [P1](part-d-problems/P1-消息丢失.md) |
-| 乱序 | pulsar P3 | [P3](part-d-problems/P3-消息乱序.md) |
+| 重复消费 | pulsar P2 | [P2](../../../pulsar/docs/part-d-problems/P2-重复消费.md) |
+| 消息丢失 | pulsar P1 | [P1](../../../pulsar/docs/part-d-problems/P1-消息丢失.md) |
+| 乱序 | pulsar P3 | [P3](../../../pulsar/docs/part-d-problems/P3-消息乱序.md) |
 
 ---
 

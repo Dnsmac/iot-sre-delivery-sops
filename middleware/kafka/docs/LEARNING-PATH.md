@@ -98,6 +98,6 @@
 
 | 用途 | 文档 |
 |------|------|
-| Pulsar 侧对照 | [pulsar/附录 B](../pulsar/docs/appendices/B-Kafka对照.md) |
+| Pulsar 侧对照 | [pulsar/附录 B](../../pulsar/docs/appendices/B-Kafka对照.md) |
 | 本仓对照 | [附录 B](appendices/B-Pulsar对照.md) |
 | 积压 | [P4](part-d-problems/P4-积压.md) |

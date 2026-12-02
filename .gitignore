@@ -17,3 +17,6 @@ __pycache__/
 
 # 会话临时脚本
 _*.ps1
+/.cursor/
+/.obsidian/
+/.workbuddy/

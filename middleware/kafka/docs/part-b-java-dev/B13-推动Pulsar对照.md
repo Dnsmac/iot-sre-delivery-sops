@@ -1,6 +1,6 @@
 # B13 推动迁移与 Pulsar 对照（面试/JD）
 
-> 对齐 pulsar [B13](../../pulsar/docs/part-b-java-dev/B13-推动策略改造.md) · 附录 [B](../appendices/B-Pulsar对照.md)
+> 对齐 pulsar [B13](../../../pulsar/docs/part-b-java-dev/B13-推动策略改造.md) · 附录 [B](../appendices/B-Pulsar对照.md)
 
 ## 适用场景
 
@@ -21,4 +21,4 @@
 
 ## 一页纸
 
-- [附录 K 方案模板](../appendices/K-方案一页纸模板.md)（待写）
+- [附录 K 方案模板](../../../pulsar/docs/appendices/K-方案一页纸模板.md)（待写）

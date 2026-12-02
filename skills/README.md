@@ -124,5 +124,5 @@ cd skills
 
 ## 相关文档
 
-- 本仓 Cursor 话术：[`docs/Cursor指令.md`](../docs/Cursor指令.md)
+- 本仓 Cursor 话术：[`docs/Cursor指令.md`](../_archive/docs/Cursor指令.md)
 - 现网只读约束：[`docs/现网仓库只读约束.md`](../docs/现网仓库只读约束.md)

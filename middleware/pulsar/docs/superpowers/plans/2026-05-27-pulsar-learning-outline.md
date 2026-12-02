@@ -94,8 +94,8 @@ mvn -q exec:java -Dexec.mainClass="com.demo.pulsar.HelloPulsar"
 
 ## 设计文档
 
-- Spec: [docs/superpowers/specs/2026-05-27-pulsar-learning-outline-design.md](docs/superpowers/specs/2026-05-27-pulsar-learning-outline-design.md)
-- Plan: [docs/superpowers/plans/2026-05-27-pulsar-learning-outline.md](docs/superpowers/plans/2026-05-27-pulsar-learning-outline.md)
+- Spec: [docs/superpowers/specs/2026-05-27-pulsar-learning-outline-design.md](../specs/2026-05-27-pulsar-learning-outline-design.md)
+- Plan: [docs/superpowers/plans/2026-05-27-pulsar-learning-outline.md](2026-05-27-pulsar-learning-outline.md)
 ```
 
 - [ ] **Step 3: 创建 `docs/INDEX.md` 骨架**
@@ -104,7 +104,7 @@ mvn -q exec:java -Dexec.mainClass="com.demo.pulsar.HelloPulsar"
 # Pulsar 学习索引
 
 ## Part A 面试核心（P1）
-- [A1 Pulsar 是什么](part-a-interview/A1-Pulsar是什么.md)
+- [A1 Pulsar 是什么](../../part-a-interview/A1-Pulsar是什么.md)
 - [A2 核心架构](part-a-interview/A2-核心架构.md)
 <!-- A3-A12 占位，Task 1-12 填充 -->
 
@@ -118,8 +118,8 @@ mvn -q exec:java -Dexec.mainClass="com.demo.pulsar.HelloPulsar"
 - [问题索引](part-d-problems/INDEX.md)
 
 ## 附录
-- [A 面试题索引](appendices/A-面试题与参考答案.md)
-- [B Kafka 对照表](appendices/B-Kafka对照.md)
+- [A 面试题索引](../../appendices/A-面试题与参考答案.md)
+- [B Kafka 对照表](../../appendices/B-Kafka对照.md)
 <!-- C-J 占位 -->
 ```
 

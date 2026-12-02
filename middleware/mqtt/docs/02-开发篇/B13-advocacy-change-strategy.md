@@ -4,7 +4,7 @@
 
 ## 本章解决什么问题
 
-技术同学常发现「全 QoS0、topic 随意、Clean Session 乱用」的风险，但 **产品/业务不愿改**——怕影响在线设备、怕工期。本章提供 **何时可不动、何时必须改、证据化话术、分阶段迁移与评审材料**，并与 [附录 K：一页纸方案](../附录/K-one-page-proposal-template.md)、实战项目 [P4：QoS/Topic 迁移](../../实战项目/P4-migrate-qos-topic.md) 联动，便于在架构评审会上推进变更。
+技术同学常发现「全 QoS0、topic 随意、Clean Session 乱用」的风险，但 **产品/业务不愿改**——怕影响在线设备、怕工期。本章提供 **何时可不动、何时必须改、证据化话术、分阶段迁移与评审材料**，并与 [附录 K：一页纸方案](../附录/K-one-page-proposal-template.md)、实战项目 [P4：QoS/Topic 迁移](../实战项目/P4-migrate-qos-topic.md) 联动，便于在架构评审会上推进变更。
 
 ---
 
@@ -45,7 +45,7 @@
 
 1. **先对齐业务诉求，再谈协议：** 「哪些消息丢了会赔钱/合规？哪些丢了大不了？」——把 QoS 与产品表格对齐（附录 K §2）。
 2. **用数据不用形容词：** 影子订阅 7 天对账、丢包 seq 缺口率、事故单号写入一页纸 §3。
-3. **分阶段降风险：** 「只改一条指令 topic、只升一类设备、可回滚」——链 [P4](../../实战项目/P4-migrate-qos-topic.md) 阶段 0–3。
+3. **分阶段降风险：** 「只改一条指令 topic、只升一类设备、可回滚」——链 [P4](../实战项目/P4-migrate-qos-topic.md) 阶段 0–3。
 4. **说清不改代价：** 全 QoS0 在 4G 闪断下丢指令概率；主题混乱导致新功能上线周期 ×2。
 5. **资源透明：** 人天、Broker 队列扩容、幂等存储（Redis/DB）一次性成本。
 
@@ -96,7 +96,7 @@ client.subscribe("prod/acme/device001/command", 1);
 ## 动手验证
 
 1. 填写 [附录 K](../附录/K-one-page-proposal-template.md) 草稿（30 分钟）。
-2. 对照 [P4](../../实战项目/P4-migrate-qos-topic.md) 勾选阶段 0 盘点项。
+2. 对照 [P4](../实战项目/P4-migrate-qos-topic.md) 勾选阶段 0 盘点项。
 3. 预约 30 分钟评审：产品（诉求）+ 运维（Broker）+ 安全（ACL）+ 开发（实现）。
 
 ---
@@ -104,6 +104,6 @@ client.subscribe("prod/acme/device001/command", 1);
 ## 相关章节
 
 - [附录 K 一页纸](../附录/K-one-page-proposal-template.md)
-- [P4 迁移项目](../../实战项目/P4-migrate-qos-topic.md)
+- [P4 迁移项目](../实战项目/P4-migrate-qos-topic.md)
 - [B4 多服务主题规范](B4-multi-service-conventions.md) | [B10](B10-performance-tuning.md) | [B12](B12-environment-models.md)
 - [Part D 索引](../04-问题百科/INDEX.md)

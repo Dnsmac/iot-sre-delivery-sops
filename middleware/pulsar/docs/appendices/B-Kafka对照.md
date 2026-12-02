@@ -1,7 +1,7 @@
 # 附录 B：Kafka ↔ Pulsar 对照表
 
 > 深度：全文加深 ✓ | 配合 [A1](../part-a-interview/A1-Pulsar是什么.md)、[B13](../part-b-java-dev/B13-推动策略改造.md)  
-> **Kafka 侧镜像文档：** [B-Pulsar对照.md](../../kafka/docs/appendices/B-Pulsar对照.md)
+> **Kafka 侧镜像文档：** [B-Pulsar对照.md](../../../kafka/docs/appendices/B-Pulsar对照.md)
 
 ---
 

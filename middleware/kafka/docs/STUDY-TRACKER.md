@@ -8,7 +8,7 @@
 |-------|------|------|
 | 刚开始 | [A1](part-a-interview/A1-Kafka是什么.md) + [A2](part-a-interview/A2-核心架构.md) | A3 + [A4](part-a-interview/A4-Topic与分区.md) |
 | JD 要 Kafka | [附录 B](appendices/B-Pulsar对照.md) + [B13](part-b-java-dev/B13-推动Pulsar对照.md) | [P4 积压](part-d-problems/P4-积压.md) |
-| 对照 pulsar | pulsar [附录 B](../pulsar/docs/appendices/B-Kafka对照.md) + 本仓附录 B | A5、A6 |
+| 对照 pulsar | pulsar [附录 B](../../pulsar/docs/appendices/B-Kafka对照.md) + 本仓附录 B | A5、A6 |
 
 ## 模块状态
 

@@ -2,7 +2,7 @@
 
 > **定位**：L2 原理补课层 — Part A～D 大纲、附录速查、Docker/Java 示例。  
 > **本仓 L1 证据**（叙事 + 数字 + SOP）仍在 `02-EMQX-IoT-Tuning/`、`04-Middleware-Linux/`、`01-K8s-Troubleshooting/cases/`。  
-> 总计划见 [`../PLAN.md`](../PLAN.md) §中间件原理学习。
+> 总计划见 [`../PLAN.md`](../_archive/PLAN.md) §中间件原理学习。
 
 ---
 
@@ -31,7 +31,7 @@
 | **W6** | pulsar | P4、C10、附录 B | `04/中间件排障手册.md`（Pulsar 章） |
 | **按需** | kafka | 附录 B + A1/A5 + P4 lag | 面试被问 Kafka 时；现网口径仍走 Pulsar |
 
-JD 雷达各篇 ↔ 章节对照见 [`../PLAN.md`](../PLAN.md) §JD 雷达包。
+JD 雷达各篇 ↔ 章节对照见 [`../PLAN.md`](../_archive/PLAN.md) §JD 雷达包。
 
 ---
 

@@ -12,4 +12,4 @@
 | Part B | 待写 | 对照 pulsar B1～B13 |
 | Part C | 待写 | 对照 pulsar C1～C12 |
 
-**复制深化时：** 以 [pulsar 同章](../pulsar/docs/INDEX.md) 为模板，术语替换为 Kafka，并加 [附录 B](../appendices/B-Pulsar对照.md) 一节。
+**复制深化时：** 以 [pulsar 同章](../../pulsar/docs/INDEX.md) 为模板，术语替换为 Kafka，并加 [附录 B](appendices/B-Pulsar对照.md) 一节。
