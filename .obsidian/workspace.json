@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "05-Interview-Prep/冲刺日历-2026-09-02.md",
+                "file": "06-项目专项/12-深度转挖/A-内存与GC/A4-GC风暴-热路径主动GC.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "冲刺日历-2026-09-02"
+              "title": "A4-GC风暴-热路径主动GC"
             }
           }
         ]
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "05-Interview-Prep/冲刺日历-2026-09-02.md",
+                "file": "06-项目专项/12-深度转挖/A-内存与GC/A4-GC风暴-热路径主动GC.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +190,14 @@
   },
   "active": "6816b286267d8ac6",
   "lastOpenFiles": [
+    "agent-md/agent-轻量底座-需求文档.md",
+    "06-项目专项/12-深度转挖/A-内存与GC/A4-GC风暴-热路径主动GC.md",
+    "agent-md/agent-轻基座方案.md",
+    "agent-md",
+    "新建文件夹",
+    "06-项目专项/12-深度转挖/A-内存与GC/A3-nativeThreadOOM-线程与栈耗尽.md",
+    "06-项目专项/12-深度转挖/A-内存与GC/A2-堆OOM-级联崩溃五根因.md",
+    "06-项目专项/12-深度转挖/A-内存与GC/A1-伪OOM-探针误杀与缓存上限.md",
     "templates/house/上沙龙秋村11层以上楼栋-官方实测.csv",
     "templates/house/上下沙民房楼栋清单-按村巷排序.csv",
     "templates/house/上下沙11层以上楼栋-含楼栋长电话-按村巷排序.csv",
@@ -198,9 +206,6 @@
     "templates/house/原始数据",
     "templates/house/深圳城中村带娃租房决策表.html",
     "templates/house/上下沙民房楼栋清单-按村巷排序.html",
-    "templates/house/上下沙11层以上楼栋-含楼栋长电话-按村巷排序.html",
-    "templates/house/scan_sx.py",
-    "templates/house/scan.log",
     "templates/house/README.md",
     "05-Interview-Prep/JD雷达/01-物模型与设备状态.md",
     "05-Interview-Prep/冲刺日历-2026-09-02.md",
@@ -220,11 +225,6 @@
     "05-Interview-Prep/知识库/JD14/README.md",
     "05-Interview-Prep/知识库/JD14/03-开放API与下发序列图.md",
     "05-Interview-Prep/知识库/JD14/02-公云IoT对照.md",
-    "05-Interview-Prep/知识库/JD14/01-多租户与区域部署.md",
-    "05-Interview-Prep/JD雷达/02-设备影子与生命周期.md",
-    "05-Interview-Prep/JD雷达/03-OTA与固件.md",
-    "05-Interview-Prep/JD雷达/04-时序存储对照.md",
-    "05-Interview-Prep/JD雷达/05-CoAP与多协议.md",
-    "05-Interview-Prep/JD雷达/06-规则引擎与流式对照.md"
+    "05-Interview-Prep/知识库/JD14/01-多租户与区域部署.md"
   ]
 }
